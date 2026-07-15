@@ -75,21 +75,25 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "DataTaverno — Agencia de growth marketing y automatización con IA" },
+      { title: "DataTaverno — Sistemas de crecimiento y automatización con IA" },
       {
         name: "description",
         content:
-          "Diseñamos, construimos y operamos sistemas de crecimiento: web, e-commerce, adquisición, SEO y automatización con IA para negocios en LatAm.",
+          "Agencia de growth marketing y automatización con IA. Diseño web, e-commerce, adquisición, SEO y agentes de IA para negocios en LatAm.",
       },
       { name: "author", content: "DataTaverno" },
-      { property: "og:title", content: "DataTaverno — Taller de sistemas de crecimiento y automatización" },
+      { property: "og:title", content: "DataTaverno — Sistemas de crecimiento y automatización con IA" },
       {
         property: "og:description",
         content:
-          "Web, e-commerce, adquisición y automatización con IA. Diseñamos el sistema completo, de punta a punta.",
+          "Agencia de growth marketing y automatización con IA. Diseño web, e-commerce, adquisición, SEO y agentes de IA para negocios en LatAm.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "DataTaverno — Sistemas de crecimiento y automatización con IA" },
+      { name: "twitter:description", content: "Agencia de growth marketing y automatización con IA. Diseño web, e-commerce, adquisición, SEO y agentes de IA para negocios en LatAm." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/3d53f99c-4232-4fa1-87dd-047f56348bc7/id-preview-9909671a--65a0400d-b7d0-4a21-9871-67bf374a4086.lovable.app-1784139454624.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/3d53f99c-4232-4fa1-87dd-047f56348bc7/id-preview-9909671a--65a0400d-b7d0-4a21-9871-67bf374a4086.lovable.app-1784139454624.png" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
