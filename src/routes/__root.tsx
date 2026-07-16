@@ -193,22 +193,6 @@ function Footer() {
   );
 }
 
-function WhatsAppFab() {
-  return (
-    <a
-      href="https://wa.me/584242810798"
-      target="_blank"
-      rel="noreferrer"
-      aria-label="Escríbenos por WhatsApp"
-      className="fixed bottom-6 right-6 z-50 h-14 w-14 rounded-full bg-mint text-background flex items-center justify-center mint-glow hover:scale-105 transition-transform"
-    >
-      <svg viewBox="0 0 24 24" className="h-7 w-7" fill="currentColor" aria-hidden>
-        <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .17 5.33.17 11.88c0 2.09.55 4.13 1.59 5.93L0 24l6.35-1.67a11.88 11.88 0 0 0 5.7 1.45h.01c6.55 0 11.88-5.33 11.88-11.88 0-3.17-1.24-6.15-3.42-8.42ZM12.06 21.3h-.01a9.4 9.4 0 0 1-4.79-1.31l-.34-.2-3.77.99 1.01-3.67-.22-.38a9.42 9.42 0 0 1-1.45-5.04c0-5.2 4.24-9.44 9.45-9.44 2.52 0 4.89.98 6.67 2.77a9.36 9.36 0 0 1 2.77 6.68c0 5.2-4.24 9.44-9.45 9.44Zm5.18-7.07c-.28-.14-1.68-.83-1.94-.93-.26-.09-.45-.14-.63.14-.19.28-.72.93-.88 1.12-.16.19-.32.21-.6.07-.28-.14-1.19-.44-2.26-1.4-.83-.74-1.4-1.66-1.56-1.94-.16-.28-.02-.43.12-.57.13-.12.28-.32.42-.48.14-.16.19-.28.28-.46.09-.19.05-.35-.02-.49-.07-.14-.63-1.52-.86-2.08-.23-.55-.46-.48-.63-.49h-.54c-.19 0-.49.07-.75.35-.26.28-.98.96-.98 2.34 0 1.38 1 2.72 1.14 2.9.14.19 1.97 3.01 4.78 4.22.67.29 1.19.46 1.6.59.67.21 1.28.18 1.76.11.54-.08 1.68-.69 1.91-1.35.24-.66.24-1.23.17-1.35-.07-.12-.26-.19-.54-.33Z"/>
-      </svg>
-    </a>
-  );
-}
-
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
@@ -219,7 +203,7 @@ function RootComponent() {
         <Outlet />
       </main>
       <Footer />
-      <WhatsAppFab />
+      <ContactWidget />
     </QueryClientProvider>
   );
 }
