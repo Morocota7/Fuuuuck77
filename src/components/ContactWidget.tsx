@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
 const WHATSAPP_URL = "https://wa.me/584242810798";
-const WEBHOOK_URL = "https://n8n.srv871216.hstgr.cloud/webhook/datataverno-chat";
+const WEBHOOK_URL = "https://warm-hawk-34.ash-2.instapods.app/webhook/datataverno-chat";
 const SESSION_KEY = "dt_chat_session_id";
 
 type Msg = { role: "user" | "assistant"; content: string };
