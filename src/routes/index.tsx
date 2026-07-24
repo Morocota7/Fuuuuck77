@@ -73,7 +73,7 @@ function Home() {
 }
 
 function Hero() {
-  const stack = ["Shopify", "Vercel", "Supabase", "n8n", "Meta Ads", "Google Ads", "Claude / Gemini"];
+  
   return (
     <section className="relative overflow-hidden">
       <div
