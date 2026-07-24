@@ -108,18 +108,6 @@ function Hero() {
           </a>
         </div>
 
-        <div className="mt-16">
-          <div className="text-xs uppercase tracking-[0.22em] text-ink-faint">
-            Stack sobre el que trabajamos
-          </div>
-          <div className="mt-4 flex flex-wrap gap-x-8 gap-y-3">
-            {stack.map((s) => (
-              <span key={s} className="text-sm text-ink-dim">
-                {s}
-              </span>
-            ))}
-          </div>
-        </div>
       </div>
     </section>
   );
