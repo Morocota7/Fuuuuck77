@@ -178,16 +178,41 @@ function Nav() {
   );
 }
 
+const legalLinks = [
+  { to: "/privacidad", label: "Política de privacidad" },
+  { to: "/terminos", label: "Términos y condiciones" },
+  { to: "/cookies", label: "Política de cookies" },
+] as const;
+
 function Footer() {
   return (
     <footer className="border-t border-white/10 bg-bg-sunk">
-      <div className="mx-auto max-w-7xl px-6 py-10 flex flex-col md:flex-row md:items-baseline md:justify-between gap-3">
-        <span className="font-display text-xl font-bold text-ink">
-          Data<span className="text-mint">Taverno</span>
-        </span>
-        <span className="text-sm text-ink-faint">
-          Taller de sistemas de crecimiento y automatización · © 2026
-        </span>
+      <div className="mx-auto max-w-7xl px-6 py-10 flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
+        <div className="flex flex-col gap-2">
+          <span className="font-display text-xl font-bold text-ink">
+            Data<span className="text-mint">Taverno</span>
+          </span>
+          <span className="text-sm text-ink-faint">
+            Taller de sistemas de crecimiento y automatización · © 2026
+          </span>
+        </div>
+        <nav className="flex flex-col gap-2 md:items-end">
+          {legalLinks.map((l) => (
+            <Link
+              key={l.to}
+              to={l.to}
+              className="text-sm text-ink-dim hover:text-mint transition-colors"
+            >
+              {l.label}
+            </Link>
+          ))}
+          <a
+            href="mailto:gomezjulio13@gmail.com"
+            className="text-sm text-ink-dim hover:text-mint transition-colors"
+          >
+            gomezjulio13@gmail.com
+          </a>
+        </nav>
       </div>
     </footer>
   );
