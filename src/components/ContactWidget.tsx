@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from "react";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 
 const WHATSAPP_URL = "https://wa.me/584242810798";
 const WEBHOOK_URL = "https://warm-hawk-34.ash-2.instapods.app/webhook/datataverno-chat";
@@ -18,66 +20,63 @@ function getSessionId(): string {
   return id;
 }
 
-function renderMarkdown(text: string) {
-  const lines = text.split("\n");
-  const blocks: React.ReactNode[] = [];
-  let listBuffer: string[] = [];
-
-  const flushList = (key: string) => {
-    if (listBuffer.length) {
-      blocks.push(
-        <ul key={key} className="my-1 space-y-1">
-          {listBuffer.map((item, i) => (
-            <li key={i} className="flex gap-2">
-              <span className="text-mint mt-1.5 h-1.5 w-1.5 rounded-full bg-mint shrink-0" />
-              <span>{renderInline(item)}</span>
+function AssistantMarkdown({ content }: { content: string }) {
+  return (
+    <div className="space-y-2 text-sm leading-relaxed">
+      <ReactMarkdown
+        remarkPlugins={[remarkGfm]}
+        components={{
+          p: ({ children }) => <p className="my-1.5 leading-relaxed">{children}</p>,
+          strong: ({ children }) => (
+            <strong className="font-semibold text-mint">{children}</strong>
+          ),
+          em: ({ children }) => <em className="italic">{children}</em>,
+          ul: ({ children }) => (
+            <ul className="my-2 space-y-1.5 pl-1">{children}</ul>
+          ),
+          ol: ({ children }) => (
+            <ol className="my-2 space-y-1.5 list-decimal pl-5">{children}</ol>
+          ),
+          li: ({ children }) => (
+            <li className="marker:text-mint flex gap-2 [&>p]:my-0">
+              <span className="mt-[0.5rem] h-1.5 w-1.5 shrink-0 rounded-full bg-mint" />
+              <span className="flex-1">{children}</span>
             </li>
-          ))}
-        </ul>,
-      );
-      listBuffer = [];
-    }
-  };
-
-  lines.forEach((raw, idx) => {
-    const line = raw.trimEnd();
-    if (line.startsWith("- ")) {
-      listBuffer.push(line.slice(2));
-      return;
-    }
-    flushList(`list-${idx}`);
-    if (line.startsWith("## ")) {
-      blocks.push(
-        <h4 key={idx} className="font-display text-base font-semibold text-ink mt-2 mb-1">
-          {renderInline(line.slice(3))}
-        </h4>,
-      );
-    } else if (line.length === 0) {
-      blocks.push(<div key={idx} className="h-2" />);
-    } else {
-      blocks.push(
-        <p key={idx} className="leading-relaxed">
-          {renderInline(line)}
-        </p>,
-      );
-    }
-  });
-  flushList("list-end");
-  return blocks;
-}
-
-function renderInline(text: string): React.ReactNode {
-  const parts = text.split(/(\*\*[^*]+\*\*)/g);
-  return parts.map((p, i) =>
-    p.startsWith("**") && p.endsWith("**") ? (
-      <strong key={i} className="font-semibold text-ink">
-        {p.slice(2, -2)}
-      </strong>
-    ) : (
-      <span key={i}>{p}</span>
-    ),
+          ),
+          a: ({ href, children }) => (
+            <a
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-cyan underline underline-offset-2 hover:opacity-80"
+            >
+              {children}
+            </a>
+          ),
+          h1: ({ children }) => (
+            <h4 className="font-display text-base font-semibold text-ink mt-2 mb-1">{children}</h4>
+          ),
+          h2: ({ children }) => (
+            <h4 className="font-display text-base font-semibold text-ink mt-2 mb-1">{children}</h4>
+          ),
+          h3: ({ children }) => (
+            <h5 className="font-display text-sm font-semibold text-ink mt-2 mb-1">{children}</h5>
+          ),
+          code: ({ children }) => (
+            <code className="rounded bg-background px-1 py-0.5 text-[0.8em]">{children}</code>
+          ),
+          blockquote: ({ children }) => (
+            <blockquote className="border-l-2 border-mint/50 pl-3 text-ink-dim">{children}</blockquote>
+          ),
+          hr: () => <hr className="my-2 border-white/10" />,
+        }}
+      >
+        {content}
+      </ReactMarkdown>
+    </div>
   );
 }
+
 
 export function ContactWidget() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -193,7 +192,7 @@ export function ContactWidget() {
                   }`}
                 >
                   {m.role === "assistant" ? (
-                    <div className="space-y-1">{renderMarkdown(m.content)}</div>
+                    <AssistantMarkdown content={m.content} />
                   ) : (
                     <p className="whitespace-pre-wrap">{m.content}</p>
                   )}
