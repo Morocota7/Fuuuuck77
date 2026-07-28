@@ -192,7 +192,7 @@ export function ContactWidget() {
                   }`}
                 >
                   {m.role === "assistant" ? (
-                    <div className="space-y-1">{renderMarkdown(m.content)}</div>
+                    <AssistantMarkdown content={m.content} />
                   ) : (
                     <p className="whitespace-pre-wrap">{m.content}</p>
                   )}
