@@ -422,7 +422,7 @@ const catalog = [
     name: "Canel",
     category: "Cocina de Autor Mediterránea",
     desc: "Landing editorial para restaurante de alta cocina: menú degustación por tiempos, reserva de experiencia y narrativa de producto de temporada.",
-    url: "https://gourmet-canvas-creator.lovable.app/",
+    url: "https://luxe-haven-maker.lovable.app",
     img: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200&q=80&auto=format&fit=crop",
   },
   {
