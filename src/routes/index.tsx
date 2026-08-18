@@ -448,10 +448,10 @@ const catalog = [
   },
   {
     name: "Entre Humos",
-    category: "Cigar Lounge & Lifestyle",
-    desc: "Catálogo curado de más de 55 marcas de cigarros premium, accesorios y colecciones lifestyle, con envíos a nivel nacional desde Puerto Rico.",
+    category: "Tabacos Premium",
+    desc: "Tienda especializada en cigarros premium, accesorios y colecciones lifestyle: más de 55 marcas, envíos nacionales y una experiencia de compra curada para aficionados.",
     url: "https://entrehumos-lifestyle-curator.lovable.app",
-    img: "https://images.unsplash.com/photo-1527933053326-89d1746b76b9?w=1200&q=80&auto=format&fit=crop",
+    img: "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=1200&q=80&auto=format&fit=crop",
   },
 ];
 
