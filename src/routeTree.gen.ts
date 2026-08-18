@@ -12,7 +12,9 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as TerminosRouteImport } from './routes/terminos'
 import { Route as SolucionesRouteImport } from './routes/soluciones'
 import { Route as PrivacidadRouteImport } from './routes/privacidad'
+import { Route as DescargoRouteImport } from './routes/descargo'
 import { Route as CookiesRouteImport } from './routes/cookies'
+import { Route as AvisoLegalRouteImport } from './routes/aviso-legal'
 import { Route as IndexRouteImport } from './routes/index'
 
 const TerminosRoute = TerminosRouteImport.update({
@@ -30,9 +32,19 @@ const PrivacidadRoute = PrivacidadRouteImport.update({
   path: '/privacidad',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DescargoRoute = DescargoRouteImport.update({
+  id: '/descargo',
+  path: '/descargo',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CookiesRoute = CookiesRouteImport.update({
   id: '/cookies',
   path: '/cookies',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AvisoLegalRoute = AvisoLegalRouteImport.update({
+  id: '/aviso-legal',
+  path: '/aviso-legal',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -43,14 +55,18 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/aviso-legal': typeof AvisoLegalRoute
   '/cookies': typeof CookiesRoute
+  '/descargo': typeof DescargoRoute
   '/privacidad': typeof PrivacidadRoute
   '/soluciones': typeof SolucionesRoute
   '/terminos': typeof TerminosRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/aviso-legal': typeof AvisoLegalRoute
   '/cookies': typeof CookiesRoute
+  '/descargo': typeof DescargoRoute
   '/privacidad': typeof PrivacidadRoute
   '/soluciones': typeof SolucionesRoute
   '/terminos': typeof TerminosRoute
@@ -58,20 +74,38 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/aviso-legal': typeof AvisoLegalRoute
   '/cookies': typeof CookiesRoute
+  '/descargo': typeof DescargoRoute
   '/privacidad': typeof PrivacidadRoute
   '/soluciones': typeof SolucionesRoute
   '/terminos': typeof TerminosRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/cookies' | '/privacidad' | '/soluciones' | '/terminos'
+  fullPaths:
+    | '/'
+    | '/aviso-legal'
+    | '/cookies'
+    | '/descargo'
+    | '/privacidad'
+    | '/soluciones'
+    | '/terminos'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/cookies' | '/privacidad' | '/soluciones' | '/terminos'
+  to:
+    | '/'
+    | '/aviso-legal'
+    | '/cookies'
+    | '/descargo'
+    | '/privacidad'
+    | '/soluciones'
+    | '/terminos'
   id:
     | '__root__'
     | '/'
+    | '/aviso-legal'
     | '/cookies'
+    | '/descargo'
     | '/privacidad'
     | '/soluciones'
     | '/terminos'
@@ -79,7 +113,9 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AvisoLegalRoute: typeof AvisoLegalRoute
   CookiesRoute: typeof CookiesRoute
+  DescargoRoute: typeof DescargoRoute
   PrivacidadRoute: typeof PrivacidadRoute
   SolucionesRoute: typeof SolucionesRoute
   TerminosRoute: typeof TerminosRoute
@@ -108,11 +144,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacidadRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/descargo': {
+      id: '/descargo'
+      path: '/descargo'
+      fullPath: '/descargo'
+      preLoaderRoute: typeof DescargoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/cookies': {
       id: '/cookies'
       path: '/cookies'
       fullPath: '/cookies'
       preLoaderRoute: typeof CookiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aviso-legal': {
+      id: '/aviso-legal'
+      path: '/aviso-legal'
+      fullPath: '/aviso-legal'
+      preLoaderRoute: typeof AvisoLegalRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -127,7 +177,9 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AvisoLegalRoute: AvisoLegalRoute,
   CookiesRoute: CookiesRoute,
+  DescargoRoute: DescargoRoute,
   PrivacidadRoute: PrivacidadRoute,
   SolucionesRoute: SolucionesRoute,
   TerminosRoute: TerminosRoute,

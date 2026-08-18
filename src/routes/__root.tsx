@@ -182,7 +182,10 @@ const legalLinks = [
   { to: "/privacidad", label: "Política de privacidad" },
   { to: "/terminos", label: "Términos y condiciones" },
   { to: "/cookies", label: "Política de cookies" },
+  { to: "/aviso-legal", label: "Aviso legal" },
+  { to: "/descargo", label: "Descargo de responsabilidad" },
 ] as const;
+
 
 function Footer() {
   return (
