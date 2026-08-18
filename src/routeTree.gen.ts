@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as TerminosRouteImport } from './routes/terminos'
 import { Route as SolucionesRouteImport } from './routes/soluciones'
 import { Route as PrivacidadRouteImport } from './routes/privacidad'
+import { Route as DescargoRouteImport } from './routes/descargo'
 import { Route as CookiesRouteImport } from './routes/cookies'
 import { Route as AvisoLegalRouteImport } from './routes/aviso-legal'
 import { Route as IndexRouteImport } from './routes/index'
@@ -29,6 +30,11 @@ const SolucionesRoute = SolucionesRouteImport.update({
 const PrivacidadRoute = PrivacidadRouteImport.update({
   id: '/privacidad',
   path: '/privacidad',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DescargoRoute = DescargoRouteImport.update({
+  id: '/descargo',
+  path: '/descargo',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CookiesRoute = CookiesRouteImport.update({
@@ -51,6 +57,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/aviso-legal': typeof AvisoLegalRoute
   '/cookies': typeof CookiesRoute
+  '/descargo': typeof DescargoRoute
   '/privacidad': typeof PrivacidadRoute
   '/soluciones': typeof SolucionesRoute
   '/terminos': typeof TerminosRoute
@@ -59,6 +66,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/aviso-legal': typeof AvisoLegalRoute
   '/cookies': typeof CookiesRoute
+  '/descargo': typeof DescargoRoute
   '/privacidad': typeof PrivacidadRoute
   '/soluciones': typeof SolucionesRoute
   '/terminos': typeof TerminosRoute
@@ -68,6 +76,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/aviso-legal': typeof AvisoLegalRoute
   '/cookies': typeof CookiesRoute
+  '/descargo': typeof DescargoRoute
   '/privacidad': typeof PrivacidadRoute
   '/soluciones': typeof SolucionesRoute
   '/terminos': typeof TerminosRoute
@@ -78,6 +87,7 @@ export interface FileRouteTypes {
     | '/'
     | '/aviso-legal'
     | '/cookies'
+    | '/descargo'
     | '/privacidad'
     | '/soluciones'
     | '/terminos'
@@ -86,6 +96,7 @@ export interface FileRouteTypes {
     | '/'
     | '/aviso-legal'
     | '/cookies'
+    | '/descargo'
     | '/privacidad'
     | '/soluciones'
     | '/terminos'
@@ -94,6 +105,7 @@ export interface FileRouteTypes {
     | '/'
     | '/aviso-legal'
     | '/cookies'
+    | '/descargo'
     | '/privacidad'
     | '/soluciones'
     | '/terminos'
@@ -103,6 +115,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AvisoLegalRoute: typeof AvisoLegalRoute
   CookiesRoute: typeof CookiesRoute
+  DescargoRoute: typeof DescargoRoute
   PrivacidadRoute: typeof PrivacidadRoute
   SolucionesRoute: typeof SolucionesRoute
   TerminosRoute: typeof TerminosRoute
@@ -129,6 +142,13 @@ declare module '@tanstack/react-router' {
       path: '/privacidad'
       fullPath: '/privacidad'
       preLoaderRoute: typeof PrivacidadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/descargo': {
+      id: '/descargo'
+      path: '/descargo'
+      fullPath: '/descargo'
+      preLoaderRoute: typeof DescargoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cookies': {
@@ -159,6 +179,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AvisoLegalRoute: AvisoLegalRoute,
   CookiesRoute: CookiesRoute,
+  DescargoRoute: DescargoRoute,
   PrivacidadRoute: PrivacidadRoute,
   SolucionesRoute: SolucionesRoute,
   TerminosRoute: TerminosRoute,
