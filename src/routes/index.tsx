@@ -470,7 +470,7 @@ function Catalog() {
         </p>
       </div>
 
-      <div className="mt-14 grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="mt-14 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
         {catalog.map((c) => (
           <a
             key={c.name}
