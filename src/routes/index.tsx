@@ -164,7 +164,7 @@ function Services() {
       bullets: [
         "Flujos con n8n / Make conectados a tu stack",
         "Agentes de IA para ventas y soporte",
-        "Integraciones entre CRM, WhatsApp e inventario",
+        "Integraciones entre CRM, Instagram, Facebook e email",
         "Dashboards y reportes automáticos",
       ],
     },
@@ -283,7 +283,7 @@ function Plans() {
         "Todo lo de Fundación",
         "Captador de leads a medida de tu negocio",
         "Agente de IA 24/7 (atención y calificación)",
-        "Automatización con n8n (WhatsApp, email)",
+        "Automatización con n8n (Instagram, Facebook, email)",
         "CRM básico de clientes y leads",
       ],
       featured: true,
@@ -422,8 +422,15 @@ const catalog = [
     name: "Canel",
     category: "Cocina de Autor Mediterránea",
     desc: "Landing editorial para restaurante de alta cocina: menú degustación por tiempos, reserva de experiencia y narrativa de producto de temporada.",
-    url: "https://luxe-haven-maker.lovable.app",
+    url: "https://gourmet-canvas-creator.lovable.app",
     img: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200&q=80&auto=format&fit=crop",
+  },
+  {
+    name: "Luxe Haven Maker",
+    category: "Hotel de Lujo",
+    desc: "Experiencia digital para un hotel de lujo parisino: atmósfera, habitaciones, servicios y reserva envueltos en una narrativa visual de alta gama.",
+    url: "https://luxe-haven-maker.lovable.app",
+    img: "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1200&q=80&auto=format&fit=crop",
   },
   {
     name: "Sushi Supremo",
@@ -443,7 +450,7 @@ const catalog = [
     name: "Entre Humos",
     category: "Cigar Lounge & Lifestyle",
     desc: "Catálogo curado de más de 55 marcas de cigarros premium, accesorios y colecciones lifestyle, con envíos a nivel nacional desde Puerto Rico.",
-    url: "https://entrehumos-lifestyle-curator.lovable.app/",
+    url: "https://entrehumos-lifestyle-curator.lovable.app",
     img: "https://images.unsplash.com/photo-1527933053326-89d1746b76b9?w=1200&q=80&auto=format&fit=crop",
   },
 ];
